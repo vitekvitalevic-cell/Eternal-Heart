@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050307">
+<title>Eternal Heart ♡</title>
+<style>
+:root{color-scheme:dark;--red:#ff315d;--pink:#ff8aa5;--glow:rgba(255,49,93,.7)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#050307;color:#ffe8ee}
+body{min-height:100svh;display:grid;place-items:center;overflow:hidden;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(100,5,32,.2),transparent 65%)}
+.scanlines{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.16;background:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(255,255,255,.12) 4px)}
+main{width:min(100%,650px);padding:28px 16px 34px;text-align:center;position:relative;z-index:1}
+.kicker{font-size:11px;letter-spacing:.42em;color:#a86a7a;margin-bottom:24px}
+.scene{height:min(68vw,390px);min-height:260px;display:grid;place-items:center;perspective:900px}
+.art{white-space:pre;display:inline-block;text-align:center;font-size:clamp(7px,2.1vw,13px);line-height:1.13;letter-spacing:.02em;color:#ff7894;text-shadow:0 0 5px var(--glow),0 0 16px rgba(255,49,93,.35);transform-origin:center;animation:sway 5.2s cubic-bezier(.45,0,.55,1) infinite alternate;will-change:transform}
+@keyframes sway{from{transform:rotate(-90deg)}to{transform:rotate(0deg)}}
+.heart{color:#ff315d;text-shadow:0 0 5px #ff315d,0 0 18px #ff315d,0 0 38px rgba(255,49,93,.75);animation:pulse 1.35s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.78;filter:brightness(.85)}to{opacity:1;filter:brightness(1.45)}}
+.message{min-height:58px;margin:12px auto 10px;color:#ffdce5;font-size:clamp(13px,3.5vw,17px);letter-spacing:.04em;text-shadow:0 0 12px rgba(255,95,135,.45)}
+.message:after{content:"▍";color:var(--red);animation:blink .8s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.sub{font-size:10px;letter-spacing:.25em;color:#87515f}
+.spark{position:fixed;color:#ff6b8c;opacity:0;pointer-events:none;text-shadow:0 0 12px var(--red);animation:float 7s linear infinite}
+@keyframes float{0%{transform:translateY(25px) scale(.7);opacity:0}15%{opacity:.8}85%{opacity:.65}100%{transform:translateY(-85vh) scale(1.15);opacity:0}}
+@media(prefers-reduced-motion:reduce){.art,.heart,.message:after,.spark{animation:none}}
+</style>
+</head>
+<body>
+<div class="scanlines"></div>
+<main>
+  <div class="kicker">✦ E T E R N A L&nbsp; H E A R T ✦</div>
+  <div class="scene" aria-label="ASCII руки и сердце">
+<pre class="art">                 .--------.
+          .----'          '----.
+       .-'                        '-.
+     .'       .-""""""""-.           '.
+    /       .'            '.           \
+   /       /    .-""""-.    \           \
+  |       |    /        \    |           |
+  |       |    | <span class="heart"> .:::. </span> |    |           |
+  |       |    | <span class="heart">:::::::</span> |    |           |
+  |       |     \ <span class="heart">:::::</span> /     |           |
+   \       \     '---'      /           /
+    '.      '.            .'          .'
+      '-.     '----------'         .-'
+         '----.              .----'
+              '---.      .---'
+                  |      |
+       __..---.   |      |   .---..__
+   .-''        '--'      '--'        ''-.
+  /   .--.                         .--.   \
+ |   /    \                       /    \   |
+ |  |      |                     |      |  |
+  \  \____/                       \____/  /
+   '------------------------------------'</pre>
+  </div>
+  <div class="message" id="message" aria-live="polite">you make my world beautiful</div>
+  <div class="sub">♡ ALWAYS A LITTLE CLOSER ♡</div>
+</main>
+<script>
+const messages=[
+  "you make my world beautiful",
+  "stay with me ♡",
+  "you are my favorite person",
+  "sending you all my love",
+  "you are someone special",
+  "my heart is always with you",
+  "even the stars feel closer with you"
+];
+const output=document.getElementById("message");
+let messageIndex=0, charIndex=messages[0].length, deleting=true;
+function typeLoop(){
+ const phrase=messages[messageIndex];
+ if(deleting){charIndex--;output.textContent=phrase.slice(0,charIndex);if(charIndex<=0){deleting=false;messageIndex=(messageIndex+1)%messages.length;setTimeout(typeLoop,450);return}}
+ else{const next=messages[messageIndex];charIndex++;output.textContent=next.slice(0,charIndex);if(charIndex>=next.length){deleting=true;setTimeout(typeLoop,2100);return}}
+ setTimeout(typeLoop,deleting?34:62);
+}
+setTimeout(typeLoop,2100);
+for(let i=0;i<13;i++){
+ const s=document.createElement("span");s.className="spark";s.textContent=["♡","✦","·","♥"][i%4];
+ s.style.left=(5+Math.random()*90)+"%";s.style.bottom=(-10-Math.random()*30)+"px";
+ s.style.animationDelay=(Math.random()*7)+"s";s.style.fontSize=(10+Math.random()*15)+"px";document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
