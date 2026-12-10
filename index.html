@@ -6,65 +6,12 @@
 <meta name="theme-color" content="#000000">
 <title>Eternal Heart ♡</title>
 <style>
-:root{--ink:#d5b79a;--glow:rgba(207,163,126,.38);--rose:#d96b83}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#000;color:#ead8d0}
-body{min-height:100svh;display:grid;place-items:center;overflow:hidden;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
-main{width:min(100%,980px);padding:24px 12px;text-align:center;position:relative}
-.scene{width:100%;display:grid;place-items:center;min-height:260px}
-.hands{width:100%;max-width:900px;white-space:pre;overflow:visible;text-align:center;font-size:clamp(4px,1.08vw,10px);line-height:1.04;letter-spacing:0;color:var(--ink);text-shadow:0 0 3px rgba(224,190,154,.55),0 0 13px var(--glow);filter:drop-shadow(0 0 7px rgba(192,139,104,.2));animation:film 5s ease-in-out infinite alternate}
-.center{color:#f4eee8;text-shadow:0 0 5px #fff,0 0 14px #d8c5b7;display:inline-block;animation:heartbeat 1.8s ease-in-out infinite}
-@keyframes film{from{opacity:.82;filter:brightness(.88) drop-shadow(0 0 5px rgba(192,139,104,.2))}to{opacity:1;filter:brightness(1.13) drop-shadow(0 0 11px rgba(192,139,104,.38))}}
-@keyframes heartbeat{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.18);opacity:1}}
-.scanlines{position:fixed;inset:0;pointer-events:none;z-index:3;background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(255,220,190,.09) 3px);opacity:.3}
-.grain{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.1;background-image:radial-gradient(rgba(255,255,255,.55) .55px,transparent .8px);background-size:4px 4px}
-@media(max-width:520px){main{padding:18px 4px}.hands{font-size:clamp(3.2px,1.05vw,5.5px)}.scene{min-height:190px}}
-@media(prefers-reduced-motion:reduce){.hands,.center{animation:none}}
+html,body{margin:0;width:100%;height:100%;background:#000;overflow:hidden}
+body{display:grid;place-items:center}
+main{width:100%;height:100svh;display:grid;place-items:center;background:#000}
+img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:auto}
 </style>
 </head>
-<body>
-<div class="grain"></div><div class="scanlines"></div>
-<main>
-<div class="scene" role="img" aria-label="Two softly glowing ASCII hands reaching toward one another">
-<pre class="hands">                                                                                
-                                                                                
-   ...,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..                     ..,,,,,,,,,,,,,,,,,,,
- .,:;i11ttffLLGGGGGCCCLLLfftt11ii;:,.                 .,:;i11ttffLLGGGGGGGCCCLL
-,;i1tfLLGGGCCCLLLLffftt11i;:,.                            .,:;i1tfLLGGGCCCLLff
-;1tfLGGCCCLLfftt11i;:,.                                        .,:;i1tfLLGGCCCL
-tfLGGCCLfftt1i;:,.                                                  .,:;i1tfLLGG
-LGGCLLftt1i;,.                                                         .,:;i1tfL
-GCLLft1i;,.                                                               .,:;i1
-CLLft1;,.                                                                    .,:;
-Lft1;,.                                                                        .
-ft1;,.                  .,,,,,.                         .,,,,.
-t1;,.                .:;i1111i;:.                   .:;i1111i;:.
-1;,.               ,;1fLLGGGCLft1;,.             .,:;1tfLLGGGCLft1;,
-;,.              .;tfLGGCCCCCCCLft1;,.       .,:;1tfLGGCCCCCCCLGCLft;
-,.              ,1fLGGCCCLLLLCCCCLft1;,. .,:;1tfLGGCCCLLLLCCCCCLGGCLf1,
-              .;tfLGGCCLfftt11i;:,.       .,:;i1tfLLGGCCLfftt11i;:.
-             ,1fLGGCLft1;,.                       .,:;1tfLGGCLft1;,
-            ;tfLGGCLft1;,.                            .,:;1tfLGGCLft1;,
-           ;tfLGGCLft1;,.                                  .,:;1tfLGGCLft1;,
-          ,1fLGGCLft1;,.                                        .,:;1tfLGGCLft1;,
-         .;tfLGGCLft1;,.                                              .,:;1tfLGGCLft1;,
-         ,1fLGGCLft1;,.                                                    .,:;1tfLGGCLft1;,
-        .;tfLGGCLft1;,.                                                          .,:;1tfLGGCLft1;,
-        ,1fLGGCLft1;,.                                                                .,:;1tfLGGCLft1;,
-       .;tfLGGCLft1;,.                                                                      .,:;1tfLGGCLft1;,
-      .;tfLGGCLft1;,.                                                                            .,:;1tfLGGCLft1;,
-     .;tfLGGCLft1;,.                                                                                  .,:;1tfLGGCLft1;,
-    .;tfLGGCLft1;,.                                                                                        .,:;1tfLGGCLft1;,
-   .;tfLGGCLft1;,.                                                                                              .,:;1tfLGGCLft1;,
-  .;tfLGGCLft1;,.                                                                                                    .,:;1tfLGGCLft1;,
- .;tfLGGCLft1;,.                                                                                                          .,:;1tfLGGCLft1;,
- ;tfLGGCLft1;,.                                                                                                                .,:;1tfLGGCLft1;,
- ;tfLGGCLft1;,.                                                                                                                      .,:;1tfLGGCLft1;,
-  '::;;,,..                                                                                                                                ..,,;;::'
-                                                                                
-                              <span class="center">♡</span>
-</pre>
-</div>
-</main>
-</body>
+<body><main><img alt="Two softly glowing hands reaching toward a tiny light in the darkness" src="data:image/jpeg;base64,B64_PLACEHOLDER"></main></body>
 </html>
